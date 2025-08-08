@@ -52,23 +52,23 @@ const prompt = ai.definePrompt({
   name: 'resolveConflictPrompt',
   input: {schema: ResolveConflictInputSchema},
   output: {schema: ResolveConflictOutputSchema},
-  prompt: `You are an expert in conflict resolution, specializing in family scheduling disputes. You will analyze the current dishwashing schedule, individual preferences, past notes, and a description of the current conflict to suggest possible solutions.
+  prompt: `Eres un experto en resolución de conflictos, especializado en disputas de programación familiar. Analizarás el calendario de lavado de platos actual, las preferencias individuales, las notas pasadas y una descripción del conflicto actual para sugerir posibles soluciones.
 
-Consider all available information to come up with creative and fair resolutions.
+Considera toda la información disponible para proponer resoluciones creativas y justas.
 
-Current Dishwashing Schedule:
+Calendario Actual de Lavado de Platos:
 {{schedule}}
 
-Individual Preferences:
+Preferencias Individuales:
 {{preferences}}
 
-Past Notes and Observations:
+Notas y Observaciones Pasadas:
 {{notes}}
 
-Conflict Description:
+Descripción del Conflicto:
 {{conflictDescription}}
 
-Based on the above information, suggest multiple solutions to resolve the conflict. Solutions should be clear, actionable, and consider the fairness and preferences of all parties involved. Return a numbered list of solutions.
+Basado en la información anterior, sugiere múltiples soluciones para resolver el conflicto. Las soluciones deben ser claras, accionables y considerar la equidad y las preferencias de todas las partes involucradas. Devuelve una lista numerada de soluciones.
 `,
 });
 

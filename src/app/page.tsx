@@ -9,7 +9,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-background text-foreground font-body">
       <header className="sticky top-0 z-10 w-full bg-background/80 backdrop-blur-sm border-b">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-          <h1 className="text-2xl font-bold font-headline text-primary tracking-tight">Dish Duty 2025</h1>
+          <h1 className="text-2xl font-bold font-headline text-primary tracking-tight">La guerra del Lavavajillas 2025</h1>
           <ConflictResolver schedule={schedule} />
         </div>
       </header>
