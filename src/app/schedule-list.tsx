@@ -7,11 +7,11 @@ import { getISOWeek } from 'date-fns';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface ScheduleListProps {
-  initialSchedule: ScheduleEntry[];
+  schedule: ScheduleEntry[];
+  setSchedule: (schedule: ScheduleEntry[]) => void;
 }
 
-export default function ScheduleList({ initialSchedule }: ScheduleListProps) {
-  const [schedule, setSchedule] = useState<ScheduleEntry[]>(initialSchedule);
+export default function ScheduleList({ schedule, setSchedule }: ScheduleListProps) {
   const [currentWeekInfo, setCurrentWeekInfo] = useState<{ week: number; year: number } | null>(null);
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function ScheduleList({ initialSchedule }: ScheduleListProps) {
   }, []);
 
   const handleUpdate = (updatedEntry: ScheduleEntry) => {
-    setSchedule(prev => prev.map(entry => entry.id === updatedEntry.id ? updatedEntry : entry));
+    setSchedule(schedule.map(entry => entry.id === updatedEntry.id ? updatedEntry : entry));
   };
   
   if (!currentWeekInfo) {

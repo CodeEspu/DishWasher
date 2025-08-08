@@ -35,14 +35,23 @@ const ResolveConflictInputSchema = z.object({
 });
 export type ResolveConflictInput = z.infer<typeof ResolveConflictInputSchema>;
 
+const SolutionSchema = z.object({
+  description: z.string().describe('A human-readable description of the suggested solution.'),
+  scheduleUpdates: z.array(z.object({
+    weekNumber: z.number().describe('The week number to update.'),
+    person: z.string().describe('The new person assigned to this week.')
+  })).describe('A list of changes to apply to the schedule if this solution is chosen.')
+});
+
 const ResolveConflictOutputSchema = z.object({
-  suggestedSolutions: z
-    .string()
+  solutions: z
+    .array(SolutionSchema)
     .describe(
-      'A list of suggested solutions to resolve the dishwashing conflict, taking into account the provided schedule, preferences, notes, and conflict description.'
+      'A list of suggested solutions to resolve the dishwashing conflict, taking into account the provided schedule, preferences, notes, and conflict description. Each solution must include a description and a list of specific updates for the schedule.'
     ),
 });
 export type ResolveConflictOutput = z.infer<typeof ResolveConflictOutputSchema>;
+export type Solution = z.infer<typeof SolutionSchema>;
 
 export async function resolveConflict(input: ResolveConflictInput): Promise<ResolveConflictOutput> {
   return resolveConflictFlow(input);
@@ -68,7 +77,9 @@ Notas y Observaciones Pasadas:
 Descripción del Conflicto:
 {{conflictDescription}}
 
-Basado en la información anterior, sugiere múltiples soluciones para resolver el conflicto. Las soluciones deben ser claras, accionables y considerar la equidad y las preferencias de todas las partes involucradas. Devuelve una lista numerada de soluciones.
+Basado en la información anterior, sugiere múltiples soluciones para resolver el conflicto. Cada solución debe ser clara, accionable y considerar la equidad y las preferencias de todas las partes involucradas.
+Para cada solución, proporciona una 'description' legible por humanos y un array 'scheduleUpdates' que contenga los cambios específicos a aplicar.
+Cada objeto en 'scheduleUpdates' debe tener 'weekNumber' y el nuevo 'person' asignado. Solo incluye las semanas que cambian.
 `,
 });
 

@@ -5,22 +5,30 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFo
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Sparkles, Loader2, Wand2 } from 'lucide-react';
 import { handleResolveConflict } from '@/app/actions';
 import type { ScheduleEntry } from '@/lib/schedule';
 import { format } from 'date-fns';
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from './ui/scroll-area';
+import type { Solution } from '@/ai/flows/resolve-conflicts';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 interface ConflictResolverProps {
   schedule: ScheduleEntry[];
+  onApplySolution: (solution: Solution) => void;
 }
 
-export default function ConflictResolver({ schedule }: ConflictResolverProps) {
+export default function ConflictResolver({ schedule, onApplySolution }: ConflictResolverProps) {
   const [open, setOpen] = useState(false);
   const [preferences, setPreferences] = useState('');
   const [conflict, setConflict] = useState('');
-  const [result, setResult] = useState('');
+  const [solutions, setSolutions] = useState<Solution[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
@@ -44,7 +52,7 @@ export default function ConflictResolver({ schedule }: ConflictResolverProps) {
     }
     
     setIsLoading(true);
-    setResult('');
+    setSolutions([]);
     try {
       const output = await handleResolveConflict({
         schedule: scheduleString,
@@ -52,7 +60,7 @@ export default function ConflictResolver({ schedule }: ConflictResolverProps) {
         notes: notesString || "No hay notas pasadas.",
         conflictDescription: conflict,
       });
-      setResult(output.suggestedSolutions);
+      setSolutions(output.solutions || []);
     } catch (error) {
       console.error(error);
       toast({
@@ -64,6 +72,15 @@ export default function ConflictResolver({ schedule }: ConflictResolverProps) {
       setIsLoading(false);
     }
   };
+
+  const handleApplyClick = (solution: Solution) => {
+    onApplySolution(solution);
+    setOpen(false);
+    toast({
+        title: "Calendario Actualizado",
+        description: "Se ha aplicado la solución al calendario de turnos.",
+    });
+  }
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -105,11 +122,26 @@ export default function ConflictResolver({ schedule }: ConflictResolverProps) {
                 />
             </div>
 
-            {result && (
-            <div className="mt-4 p-4 bg-muted rounded-md border">
-                <h4 className="font-semibold mb-2 text-foreground flex items-center"><Sparkles className="mr-2 h-4 w-4 text-primary" />Sugerencias de la IA:</h4>
-                <div className="text-sm whitespace-pre-wrap text-muted-foreground prose prose-sm">{result}</div>
-            </div>
+            {solutions.length > 0 && (
+              <div className="mt-4 space-y-4">
+                  <h4 className="font-semibold text-foreground flex items-center"><Sparkles className="mr-2 h-4 w-4 text-primary" />Sugerencias de la IA:</h4>
+                  <Accordion type="single" collapsible className="w-full">
+                      {solutions.map((solution, index) => (
+                          <AccordionItem value={`item-${index}`} key={index}>
+                              <AccordionTrigger>Solución {index + 1}</AccordionTrigger>
+                              <AccordionContent>
+                                  <div className="space-y-4">
+                                      <p className="text-sm text-muted-foreground">{solution.description}</p>
+                                      <Button onClick={() => handleApplyClick(solution)} size="sm" className="w-full">
+                                          <Wand2 className="mr-2 h-4 w-4" />
+                                          Aplicar esta solución
+                                      </Button>
+                                  </div>
+                              </AccordionContent>
+                          </AccordionItem>
+                      ))}
+                  </Accordion>
+              </div>
             )}
             </div>
         </ScrollArea>
