@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "out",
+    "public": ".next/static",
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -9,8 +9,12 @@
     "rewrites": [
       {
         "source": "**",
-        "destination": "/index.html"
+        "function": "nextjsServer"
       }
     ]
+  },
+  "functions": {
+    "source": ".next/standalone",
+    "codebase": "default"
   }
 }

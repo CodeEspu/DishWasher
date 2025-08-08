@@ -1,6 +1,7 @@
 {
   "projects": {
-    "LAVAVAJILLAS 2025": "dish-duty-2025"
+    "LAVAVAJILLAS 2025": "dish-duty-2025",
+    "default": "dish-duty-2025"
   },
   "targets": {},
   "etags": {}
