@@ -12,10 +12,9 @@
     "rewrites": [
       {
         "source": "**",
-        "function": {
-          "functionId": "ssr-nextn",
-          "region": "us-central1",
-          "pinTag": true
+        "run": {
+          "serviceId": "ssr-nextn",
+          "region": "us-central1"
         }
       }
     ]
